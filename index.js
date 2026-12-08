@@ -66,9 +66,7 @@ async function deliverReward(guild, userId) {
   const record = memberData(userId);
   if (record.rewarded || record.count < REQUIRED_INVITES || !data.reward?.url) return false;
   try {
-    const response = await fetch(data.reward.url);
-    if (!response.ok) throw new Error("Falha ao baixar o arquivo.");
-    const buffer = Buffer.from(await response.arrayBuffer());
+    const buffer = fs.readFileSync(data.reward.path);
     const user = await client.users.fetch(userId);
     const attachment = new AttachmentBuilder(buffer, { name: data.reward.name || "recompensa" });
     await user.send({
@@ -164,7 +162,12 @@ client.on("interactionCreate", async interaction => {
 
     if (interaction.commandName === "configurar-premio") {
       const file = interaction.options.getAttachment("arquivo", true);
-      data.reward = { url: file.url, name: file.name };
+      const response = await fetch(file.url);
+      if (!response.ok) throw new Error("Não consegui baixar o arquivo enviado.");
+      const safeName = path.basename(file.name).replace(/[^a-zA-Z0-9._-]/g, "_");
+      const rewardPath = path.join(DATA_DIR, "reward-" + safeName);
+      fs.writeFileSync(rewardPath, Buffer.from(await response.arrayBuffer()));
+      data.reward = { path: rewardPath, name: safeName };
       saveData();
       await interaction.reply({
         content: "✅ Recompensa configurada: **" + file.name + "**. Quem atingir " + REQUIRED_INVITES + " convites válidos receberá o arquivo por DM.",

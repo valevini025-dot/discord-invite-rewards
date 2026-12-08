@@ -2,9 +2,13 @@ services:
   - type: worker
     name: discord-invite-rewards
     runtime: node
-    plan: free
+    plan: starter
     buildCommand: npm install
     startCommand: npm start
+    disk:
+      name: invite-rewards-data
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
       - key: DISCORD_TOKEN
         sync: false
@@ -12,3 +16,5 @@ services:
         sync: false
       - key: GUILD_ID
         sync: false
+      - key: DATA_DIR
+        value: /var/data

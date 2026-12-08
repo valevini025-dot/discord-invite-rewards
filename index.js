@@ -64,7 +64,7 @@ async function refreshInvites(guild) {
 
 async function deliverReward(guild, userId) {
   const record = memberData(userId);
-  if (record.rewarded || record.count < REQUIRED_INVITES || !data.reward?.url) return false;
+  if (record.rewarded || record.count < REQUIRED_INVITES || !data.reward?.path) return false;
   try {
     const buffer = fs.readFileSync(data.reward.path);
     const user = await client.users.fetch(userId);
@@ -185,7 +185,7 @@ client.on("interactionCreate", async interaction => {
       if (record.count < REQUIRED_INVITES) return interaction.reply({
         content: "Você tem " + record.count + "/" + REQUIRED_INVITES + " convites válidos.", ephemeral: true,
       });
-      if (!data.reward?.url) return interaction.reply({
+      if (!data.reward?.path) return interaction.reply({
         content: "A recompensa ainda não foi configurada pela administração.", ephemeral: true,
       });
       await interaction.deferReply({ ephemeral: true });

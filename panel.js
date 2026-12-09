@@ -26,10 +26,10 @@ async function ensureInvitePanel(client, guild) {
     .setColor(0x5865F2)
     .setTitle("🎁 CENTRAL DE CONVITES")
     .setDescription(
-      "**Gere seu link exclusivo e acompanhe suas indicações.**\\n\\n" +
-      "1. Selecione **CRIAR MEU LINK** para receber seu convite individual.\\n" +
-      "2. Compartilhe o link com novos membros.\\n" +
-      "3. A cada **10 membros convidados válidos**, o sistema abrirá automaticamente um ticket privado para atendimento.\\n\\n" +
+      "**Gere seu link exclusivo e acompanhe suas indicações.**\n\n" +
+      "1. Selecione **CRIAR MEU LINK** para receber seu convite individual.\n" +
+      "2. Compartilhe o link com novos membros.\n" +
+      "3. A cada **10 membros convidados válidos**, o sistema abrirá automaticamente um ticket privado para atendimento.\n\n" +
       "Use **MEU PROGRESSO** para consultar sua contagem."
     )
     .setFooter({ text: "PRESENTINHOS PRA VCS • Sistema automático de convites" });
@@ -92,7 +92,7 @@ async function handlePanelButton(interaction, data, memberData, inviteCache, sav
     await interaction.deferReply({ ephemeral: true });
     try {
       const url = await createOrGetInvite(interaction, data, inviteCache, saveData, client);
-      await interaction.editReply("🔗 **Seu link exclusivo está pronto!**\\n" + url);
+      await interaction.editReply("🔗 **Seu link exclusivo está pronto!**\n" + url);
     } catch (error) {
       console.error("Erro ao gerar link pelo painel:", error);
       await interaction.editReply(error.message);
@@ -106,9 +106,9 @@ async function handlePanelButton(interaction, data, memberData, inviteCache, sav
     const left = REQUIRED_INVITES - progress;
     await interaction.reply({
       content:
-        "📨 **Seus convites válidos:** " + record.count + "\\n" +
-        "🎫 **Tickets abertos por metas:** " + (record.ticketsOpened || 0) + "\\n" +
-        "📊 **Progresso para o próximo ticket:** " + progress + "/" + REQUIRED_INVITES + "\\n" +
+        "📨 **Seus convites válidos:** " + record.count + "\n" +
+        "🎫 **Tickets abertos por metas:** " + (record.ticketsOpened || 0) + "\n" +
+        "📊 **Progresso para o próximo ticket:** " + progress + "/" + REQUIRED_INVITES + "\n" +
         "Faltam **" + left + "** convite(s) para abrir o próximo ticket.",
       ephemeral: true,
     });

@@ -108,7 +108,7 @@ client.on("interactionCreate", async interaction => {
       const oldCode = Object.keys(data.inviteOwners).find(code => data.inviteOwners[code] === interaction.user.id);
       if (oldCode) {
         const oldInvite = await interaction.guild.invites.fetch(oldCode).catch(() => null);
-        if (oldInvite) return interaction.editReply("🔗 Seu link exclusivo:\\nhttps://discord.gg/" + oldCode);
+        if (oldInvite) return interaction.editReply("🔗 Seu link exclusivo:\nhttps://discord.gg/" + oldCode);
         delete data.inviteOwners[oldCode];
       }
 
@@ -127,7 +127,7 @@ client.on("interactionCreate", async interaction => {
       cache.set(invite.code, invite.uses ?? 0);
       inviteCache.set(interaction.guildId, cache);
       saveData();
-      return interaction.editReply("🔗 Seu link exclusivo:\\n" + invite.url);
+      return interaction.editReply("🔗 Seu link exclusivo:\n" + invite.url);
     }
 
     if (interaction.commandName === "convites") {
@@ -136,9 +136,9 @@ client.on("interactionCreate", async interaction => {
       const left = REQUIRED_INVITES - progress;
       return interaction.reply({
         content:
-          "📨 **Seus convites válidos:** " + record.count + "\\n" +
-          "🎫 **Tickets abertos por metas:** " + record.ticketsOpened + "\\n" +
-          "📊 **Progresso para o próximo ticket:** " + progress + "/" + REQUIRED_INVITES + "\\n" +
+          "📨 **Seus convites válidos:** " + record.count + "\n" +
+          "🎫 **Tickets abertos por metas:** " + record.ticketsOpened + "\n" +
+          "📊 **Progresso para o próximo ticket:** " + progress + "/" + REQUIRED_INVITES + "\n" +
           "Faltam **" + left + "** convite(s) para abrir o próximo ticket.",
         ephemeral: true,
       });

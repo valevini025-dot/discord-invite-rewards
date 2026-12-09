@@ -49,7 +49,7 @@ async function createMilestoneTicket(guild, userId, milestone, client) {
   });
 
   await ticket.send({
-    content: "🎉 **Meta de convites concluída!**\\nOlá, " + member + "! Você alcançou **" + milestone + " convites válidos** no servidor.\\n\\nEste ticket privado foi aberto para atendimento. A equipe responsável foi notificada.\\n\\n<@&" + OWNER_ROLE_ID + ">",
+    content: "🎉 **Meta de convites concluída!**\nOlá, " + member + "! Você alcançou **" + milestone + " convites válidos** no servidor.\n\nEste ticket privado foi aberto para atendimento. A equipe responsável foi notificada.\n\n<@&" + OWNER_ROLE_ID + ">",
     allowedMentions: { parse: [], roles: [OWNER_ROLE_ID], users: [], repliedUser: false },
   });
   console.log("Ticket " + ticket.name + " criado para " + member.user.tag);

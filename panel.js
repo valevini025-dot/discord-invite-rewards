@@ -70,7 +70,7 @@ async function ensureClonePanel(client, guild) {
   const embed = new EmbedBuilder()
     .setColor(0x00D9FF)
     .setTitle("🖥️ KSSYSTEM • CENTRAL DE ACESSO")
-    .setDescription("**Acesse o painel KSSYSTEM.**\\n\\nClique no botão abaixo para receber por mensagem privada o link e a senha de acesso.\\n\\n🔒 **Acesso enviado diretamente para sua DM.**")
+    .setDescription("**Acesse o painel KSSYSTEM.**\n\nClique no botão abaixo para receber por mensagem privada o link e a senha de acesso.\n\n🔒 **Acesso enviado diretamente para sua DM.**")
     .setFooter({ text: "KSSYSTEM • Sistema de acesso" });
   const row = new ActionRowBuilder().addComponents(
     new ButtonBuilder().setCustomId(CLONE_PANEL_BUTTON_ID).setLabel("RECEBER ACESSO").setEmoji("📩").setStyle(ButtonStyle.Primary)
@@ -85,7 +85,7 @@ async function handleClonePanelButton(interaction) {
   try {
     await interaction.user.send({ embeds: [
       new EmbedBuilder().setColor(0x00D9FF).setTitle("🔐 KSSYSTEM • SEU ACESSO")
-        .setDescription("Seu acesso ao painel está pronto!\\n\\n🌐 **LINK DO PAINEL**\\nhttps://kssystemtools.netlify.app/\\n\\n🔑 **SENHA DE ACESSO**\\nKSSYSTEM2026\\n\\nGuarde esses dados e compartilhe apenas com pessoas autorizadas.")
+        .setDescription("Seu acesso ao painel está pronto!\n\n🌐 **LINK DO PAINEL**\nhttps://kssystemtools.netlify.app/\n\n🔑 **SENHA DE ACESSO**\nKSSYSTEM2026\n\nGuarde esses dados e compartilhe apenas com pessoas autorizadas.")
         .setFooter({ text: "KSSYSTEM • Acesso enviado automaticamente" })
     ] });
     await interaction.editReply("✅ Enviei o link e a senha para sua mensagem privada!");

@@ -4,6 +4,9 @@ const {
 } = require("discord.js");
 
 const PANEL_CHANNEL_ID = "1580031192684695632";
+const CLONE_PANEL_CHANNEL_ID = "1580042481033023519";
+const CLONE_PANEL_MARKER = "KSSYSTEM_CLONE_PANEL_V1";
+const CLONE_PANEL_BUTTON_ID = "kssystem_send_access_dm";
 const REQUIRED_INVITES = 10;
 const PANEL_MARKER = "PRESENTINHOS_INVITE_PANEL_V1";
 
@@ -56,6 +59,42 @@ async function ensureInvitePanel(client, guild) {
   console.log("Painel de convites publicado no canal " + PANEL_CHANNEL_ID);
 }
 
+async function ensureClonePanel(client, guild) {
+  const channel = await guild.channels.fetch(CLONE_PANEL_CHANNEL_ID).catch(() => null);
+  if (!channel || !channel.isTextBased() || !channel.messages) {
+    throw new Error("Canal do painel KSSYSTEM não encontrado ou não é um canal de texto: " + CLONE_PANEL_CHANNEL_ID);
+  }
+  const recent = await channel.messages.fetch({ limit: 50 });
+  const alreadyExists = recent.some(message => message.author.id === client.user.id && message.content.includes(CLONE_PANEL_MARKER));
+  if (alreadyExists) { console.log("Painel KSSYSTEM já está publicado."); return; }
+  const embed = new EmbedBuilder()
+    .setColor(0x00D9FF)
+    .setTitle("🖥️ KSSYSTEM • CENTRAL DE ACESSO")
+    .setDescription("**Acesse o painel KSSYSTEM.**\\n\\nClique no botão abaixo para receber por mensagem privada o link e a senha de acesso.\\n\\n🔒 **Acesso enviado diretamente para sua DM.**")
+    .setFooter({ text: "KSSYSTEM • Sistema de acesso" });
+  const row = new ActionRowBuilder().addComponents(
+    new ButtonBuilder().setCustomId(CLONE_PANEL_BUTTON_ID).setLabel("RECEBER ACESSO").setEmoji("📩").setStyle(ButtonStyle.Primary)
+  );
+  await channel.send({ content: CLONE_PANEL_MARKER, embeds: [embed], components: [row], allowedMentions: { parse: [] } });
+  console.log("Painel KSSYSTEM publicado no canal " + CLONE_PANEL_CHANNEL_ID);
+}
+
+async function handleClonePanelButton(interaction) {
+  if (!interaction.isButton() || interaction.customId !== CLONE_PANEL_BUTTON_ID) return false;
+  await interaction.deferReply({ ephemeral: true });
+  try {
+    await interaction.user.send({ embeds: [
+      new EmbedBuilder().setColor(0x00D9FF).setTitle("🔐 KSSYSTEM • SEU ACESSO")
+        .setDescription("Seu acesso ao painel está pronto!\\n\\n🌐 **LINK DO PAINEL**\\nhttps://kssystemtools.netlify.app/\\n\\n🔑 **SENHA DE ACESSO**\\nKSSYSTEM2026\\n\\nGuarde esses dados e compartilhe apenas com pessoas autorizadas.")
+        .setFooter({ text: "KSSYSTEM • Acesso enviado automaticamente" })
+    ] });
+    await interaction.editReply("✅ Enviei o link e a senha para sua mensagem privada!");
+  } catch (error) {
+    console.error("Não foi possível enviar o acesso KSSYSTEM por DM:", error);
+    await interaction.editReply("❌ Não consegui enviar sua DM. Ative a opção de receber mensagens privadas deste servidor e tente novamente.");
+  }
+  return true;
+}
 async function createOrGetInvite(interaction, data, inviteCache, saveData, client) {
   const oldCode = Object.keys(data.inviteOwners).find(code => data.inviteOwners[code] === interaction.user.id);
   if (oldCode) {
@@ -118,4 +157,4 @@ async function handlePanelButton(interaction, data, memberData, inviteCache, sav
   return false;
 }
 
-module.exports = { ensureInvitePanel, handlePanelButton };
+module.exports = { ensureInvitePanel, handlePanelButton, ensureClonePanel, handleClonePanelButton };

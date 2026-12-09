@@ -20,6 +20,7 @@ function loadData() {
   catch { return { members: {}, inviteOwners: {} }; }
 }
 const data = loadData();
+if (!data.countedMembers) data.countedMembers = {};
 
 function saveData() {
   const temp = DATA_FILE + ".tmp";
@@ -95,6 +96,11 @@ client.on("guildMemberAdd", async member => {
     const inviterId = data.inviteOwners[used.code];
     if (!inviterId || inviterId === member.id) return;
 
+    if (data.countedMembers[member.id]) {
+      console.log(member.user.tag + " já foi contabilizado anteriormente; convite ignorado.");
+      return;
+    }
+    data.countedMembers[member.id] = inviterId;
     const record = memberData(inviterId);
     record.count += 1;
     saveData();

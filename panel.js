@@ -70,7 +70,7 @@ async function ensureClonePanel(client, guild) {
   const embed = new EmbedBuilder()
     .setColor(0x00D9FF)
     .setTitle("🖥️ KSSYSTEM • CENTRAL DE ACESSO")
-    .setDescription("**Acesse o painel KSSYSTEM.**\n\nClique no botão abaixo para receber por mensagem privada o link e a senha de acesso.\n\n🔒 **Acesso enviado diretamente para sua DM.**")
+    .setDescription("🚀 **Clone seu servidor em instantes!**\n\nRápido, prático e seguro. Tenha acesso ao painel KSSYSTEM e comece em poucos cliques.\n\n📩 Clique no botão abaixo para receber o link e a senha por mensagem privada.")
     .setFooter({ text: "KSSYSTEM • Sistema de acesso" });
   const row = new ActionRowBuilder().addComponents(
     new ButtonBuilder().setCustomId(CLONE_PANEL_BUTTON_ID).setLabel("RECEBER ACESSO").setEmoji("📩").setStyle(ButtonStyle.Primary)

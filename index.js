@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { Client, GatewayIntentBits, PermissionFlagsBits, SlashCommandBuilder, REST, Routes } = require("discord.js");
 const { processTicketMilestones, REQUIRED_INVITES } = require("./tickets");
+const { ensureInvitePanel, handlePanelButton } = require("./panel");
 
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const DATA_FILE = path.join(DATA_DIR, "invites.json");
@@ -56,8 +57,13 @@ async function refreshInvites(guild) {
 
 client.once("ready", async () => {
   console.log("Bot conectado como " + client.user.tag);
-  try { await refreshInvites(await client.guilds.fetch(process.env.GUILD_ID)); }
-  catch (error) { console.error("Erro ao carregar convites. Confira as permissões:", error.message); }
+  try {
+    const guild = await client.guilds.fetch(process.env.GUILD_ID);
+    await refreshInvites(guild);
+    await ensureInvitePanel(client, guild);
+  } catch (error) {
+    console.error("Erro ao preparar o servidor/painel. Confira as permissões:", error.message);
+  }
 });
 
 client.on("inviteCreate", invite => {
@@ -101,7 +107,12 @@ client.on("guildMemberAdd", async member => {
 });
 
 client.on("interactionCreate", async interaction => {
-  if (!interaction.isChatInputCommand() || interaction.guildId !== process.env.GUILD_ID) return;
+  if (interaction.guildId !== process.env.GUILD_ID) return;
+  if (interaction.isButton()) {
+    await handlePanelButton(interaction, data, memberData, inviteCache, saveData, client);
+    return;
+  }
+  if (!interaction.isChatInputCommand()) return;
   try {
     if (interaction.commandName === "meulink") {
       await interaction.deferReply({ ephemeral: true });
